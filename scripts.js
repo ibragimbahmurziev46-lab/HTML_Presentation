@@ -91,6 +91,7 @@ const slideTitles = [
   'Критерии приёмки',
   'Зависимости',
   'Приоритизация',
+  'Дорожная карта',
   'Финал'
 ];
 
@@ -272,6 +273,184 @@ function triggerCounters() {
     }, stepTime);
   });
 }
+
+/* ============================================
+   DEPENDENCY POPOVER (слайд «Зависимости реализации»)
+   Карточка-облачко с описанием юзер-истории появляется
+   над нажатым кубиком схемы. Тексты — в словаре
+   DEPENDENCY_STORIES ниже.
+   ============================================ */
+
+// Словарь текстов для кубиков схемы: ключ = data-us у <rect>.
+// tone: 'must' | 'should' | 'wont' — цвет акцента (как в MoSCoW-бейджах).
+const DEPENDENCY_STORIES = {
+  'US-01': {
+    badge: 'US-01',
+    title: 'Регистрация и вход',
+    text: 'Как преподаватель, я хочу зарегистрироваться и войти в личный кабинет, чтобы управлять своими материалами.',
+    tone: 'must'
+  },
+  'US-02': {
+    badge: 'US-02',
+    title: 'Загрузка методичек',
+    text: 'Как преподаватель, я хочу загружать методички в общую базу, чтобы делиться ими с коллегами.',
+    tone: 'must'
+  },
+  'US-03': {
+    badge: 'US-03',
+    title: 'Отправка материала коллеге',
+    text: 'Как преподаватель, я хочу отправлять материал конкретному коллеге напрямую, чтобы не искать его в общей базе.  ',
+    tone: 'wont'
+  },
+  'US-04': {
+    badge: 'US-04',
+    title: 'Умный поиск',
+    text: 'Зависит от US-02. Фильтры по языку, классу, теме и типу файла; в результатах — автор и тип материала.',
+    tone: 'must'
+  },
+  'US-05': {
+    badge: 'US-05',
+    title: 'Интерактивные карточки и тесты',
+    text: 'Релиз 2: карточки и мини-тесты для школьников. Появляются после базовой загрузки материалов и поиска.',
+    tone: 'should'
+  },
+  'US-06': {
+    badge: 'US-06',
+    title: 'Автор и рейтинг материала',
+    text: 'Зависит от US-02. Карточка материала показывает автора и оценки коллег — проще выбрать проверенную методичку.',
+    tone: 'should'
+  },
+  'US-07': {
+    badge: 'US-07',
+    title: 'Тесты с мгновенной проверкой',
+    text: 'Зависит от US-02: вопросы с вариантами ответа, мгновенная проверка и итог с процентом верных ответов.',
+    tone: 'should'
+  },
+  'US-08-09': {
+    badge: 'US-08 / US-09',
+    title: 'Аудиоматериалы и прогресс',
+    text: 'Перспектива: аудиозаписи с произношением для тренировки восприятия на слух и отслеживание прогресса ученика по курсам.',
+    tone: 'wont'
+  }
+};
+
+(function initDependencyPopover() {
+  const CARD_GAP = 16;        // отступ между кубиком и карточкой
+  const VIEWPORT_MARGIN = 10; // минимальный отступ от края окна
+  const ARROW_INSET = 20;     // хвостик не подъезжает к самому краю карточки
+
+  let popoverEl = null;
+  let activeNode = null;
+
+  function getPopover() {
+    if (popoverEl && document.body.contains(popoverEl)) return popoverEl;
+
+    const el = document.createElement('div');
+    el.className = 'dep-popover';
+    el.setAttribute('role', 'tooltip');
+    el.innerHTML =
+      '<div class="dep-popover__head">' +
+        '<span class="dep-popover__badge"></span>' +
+        '<span class="dep-popover__dot"></span>' +
+      '</div>' +
+      '<div class="dep-popover__title"></div>' +
+      '<div class="dep-popover__text"></div>' +
+      '<span class="dep-popover__arrow"></span>';
+
+    document.body.appendChild(el);
+    popoverEl = el;
+    return el;
+  }
+
+  // Позиционирование над кубиком (или под ним / со сдвигом у краёв окна)
+  function positionPopover(node) {
+    const card = getPopover();
+    const rect = node.getBoundingClientRect();
+    if (!rect.width && !rect.height) return false;
+
+    const cardW = card.offsetWidth;
+    const cardH = card.offsetHeight;
+    const spaceAbove = rect.top - VIEWPORT_MARGIN;
+    const spaceBelow = window.innerHeight - rect.bottom - VIEWPORT_MARGIN;
+    // По умолчанию — над кубиком; если сверху не хватает места, уходим вниз
+    const placeAbove = spaceAbove >= cardH + CARD_GAP || spaceAbove >= spaceBelow;
+
+    const topRaw = placeAbove ? rect.top - CARD_GAP - cardH : rect.bottom + CARD_GAP;
+    // Держим карточку внутри окна по обеим осям
+    const top = Math.max(VIEWPORT_MARGIN, Math.min(topRaw, window.innerHeight - cardH - VIEWPORT_MARGIN));
+    let left = rect.left + rect.width / 2 - cardW / 2;
+    left = Math.max(VIEWPORT_MARGIN, Math.min(left, window.innerWidth - cardW - VIEWPORT_MARGIN));
+
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+    card.classList.toggle('dep-popover--below', !placeAbove);
+
+    // Хвостик смотрит ровно в центр нажатого кубика
+    const arrowX = rect.left + rect.width / 2 - left;
+    const arrowPos = Math.max(ARROW_INSET, Math.min(arrowX, cardW - ARROW_INSET));
+    card.style.setProperty('--dep-popover-arrow-x', Math.round(arrowPos) + 'px');
+
+    return true;
+  }
+
+  function openPopover(node) {
+    const story = DEPENDENCY_STORIES[node.getAttribute('data-us')];
+    if (!story) return;
+
+    const card = getPopover();
+    card.querySelector('.dep-popover__badge').textContent = story.badge || '';
+    card.querySelector('.dep-popover__title').textContent = story.title || '';
+    card.querySelector('.dep-popover__text').textContent = story.text || '';
+
+    const tone = story.tone || 'must';
+    card.classList.toggle('dep-popover--tone-must', tone === 'must');
+    card.classList.toggle('dep-popover--tone-should', tone === 'should');
+    card.classList.toggle('dep-popover--tone-wont', tone === 'wont');
+
+    // Меряем размеры до показа, чтобы карточка нигде не обрезалась
+    if (!positionPopover(node)) return;
+
+    card.classList.add('dep-popover--visible');
+    activeNode = node;
+  }
+
+  function closePopover() {
+    if (!popoverEl || !activeNode) return;
+    popoverEl.classList.remove('dep-popover--visible');
+    activeNode = null;
+  }
+
+  // Клик по другому кубику — карточка переезжает к нему,
+  // клик по тому же кубику или в пустое место — закрывается
+  document.addEventListener('click', function (e) {
+    const cube = e.target && e.target.closest ? e.target.closest('rect[data-us]') : null;
+
+    if (cube) {
+      if (cube === activeNode) closePopover();
+      else openPopover(cube);
+      return;
+    }
+
+    closePopover();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePopover();
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeNode) positionPopover(activeNode);
+  });
+
+  // При смене слайда карточка не должна «висеть» над другим контентом
+  if (typeof goToSlide === 'function') {
+    const originalGoToSlide = goToSlide;
+    goToSlide = function (index) {
+      closePopover();
+      return originalGoToSlide.apply(this, arguments);
+    };
+  }
+})();
 
 // Init
 updateHUD();

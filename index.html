@@ -276,29 +276,29 @@
             </marker>
           </defs>
           <!-- US-01 -->
-          <rect class="dep-node" x="20" y="130" width="80" height="40"/>
-          <text class="dep-text" x="60" y="150">US-01</text>
+          <rect class="dep-node" data-us="US-01" x="20" y="130" width="80" height="40"/>
+          <text class="dep-text1" x="60" y="150">US-01</text>
           <!-- US-02 -->
-          <rect class="dep-node" x="160" y="130" width="80" height="40"/>
-          <text class="dep-text" x="200" y="150">US-02</text>
+          <rect class="dep-node" data-us="US-02" x="160" y="130" width="80" height="40"/>
+          <text class="dep-text2" x="200" y="150">US-02</text>
           <!-- US-03 -->
-          <rect class="dep-node" x="160" y="40" width="80" height="40" style="stroke:rgba(255,255,255,0.06);opacity:0.5"/>
-          <text class="dep-text" x="200" y="60" style="fill:var(--text-secondary);opacity:0.5">US-03</text>
+          <rect class="dep-node" data-us="US-03" x="160" y="40" width="80" height="40" style="stroke:rgba(255,255,255,0.06);opacity:0.5"/>
+          <text class="dep-text3" x="200" y="60" style="fill:var(--text-secondary);opacity:0.5">US-03</text>
           <text class="dep-note" x="200" y="30" style="opacity:0.5">перспектива</text>
           <!-- Arrows from US-01 -->
           <path class="dep-line" d="M100 150 L160 150"/>
           <path class="dep-line" d="M100 140 Q130 60 160 60" style="opacity:0.3"/>
           <!-- US-04 -->
-          <rect class="dep-node" x="310" y="80" width="80" height="40"/>
-          <text class="dep-text" x="350" y="100">US-04</text>
+          <rect class="dep-node" data-us="US-04" x="310" y="80" width="80" height="40"/>
+          <text class="dep-text4" x="350" y="100">US-04</text>
           <!-- US-06 -->
-          <rect class="dep-node" x="310" y="140" width="80" height="40"/>
-          <text class="dep-text" x="350" y="160">US-06</text>
+          <rect class="dep-node" data-us="US-06" x="310" y="140" width="80" height="40"/>
+          <text class="dep-text6" x="350" y="160">US-06</text>
           <!-- US-07 -->
-          <rect class="dep-node" x="310" y="200" width="80" height="40"/>
-          <text class="dep-text" x="350" y="220">US-07</text>
+          <rect class="dep-node" data-us="US-07" x="310" y="200" width="80" height="40"/>
+          <text class="dep-text7" x="350" y="220">US-07</text>
           <!-- US-05 -->
-          <rect class="dep-node" x="310" y="260" width="80" height="40" style="stroke:rgba(255,255,255,0.06);opacity:0.5"/>
+          <rect class="dep-node5" data-us="US-05" x="310" y="260" width="80" height="40" style="stroke:rgba(255,255,255,0.06);opacity:0.5"/>
           <text class="dep-text" x="350" y="280" style="fill:var(--text-secondary);opacity:0.5">US-05</text>
           <text class="dep-note" x="350" y="305" style="opacity:0.5">Релиз 2</text>
           <!-- Arrows from US-02 -->
@@ -307,8 +307,8 @@
           <path class="dep-line" d="M240 155 L310 220"/>
           <path class="dep-line" d="M240 160 Q275 280 310 280" style="opacity:0.3"/>
           <!-- US-08, US-09 -->
-          <rect class="dep-node" x="470" y="130" width="80" height="40" style="stroke:rgba(255,255,255,0.06);opacity:0.5"/>
-          <text class="dep-text" x="510" y="145" style="fill:var(--text-secondary);opacity:0.5;font-size:11px">US-08/09</text>
+          <rect class="dep-node" data-us="US-08-09" x="470" y="130" width="80" height="40" style="stroke:rgba(255,255,255,0.06);opacity:0.5"/>
+          <text class="dep-text8" x="510" y="145" style="fill:var(--text-secondary);opacity:0.5;font-size:11px">US-08/09</text>
           <text class="dep-note" x="510" y="160" style="opacity:0.5;font-size:10px">перспектива</text>
         </svg>
       </div>
@@ -380,8 +380,76 @@
     </div>
   </section>
 
-  <!-- ===== SLIDE 11: FINAL ===== -->
+  <!-- ===== SLIDE 11: ROADMAP ===== -->
   <section class="slide" data-slide="10">
+    <div class="slide-inner roadmap-slide">
+      <h2 class="slide-title anim-item">Дорожная <span class="highlight">карта</span></h2>
+      <p class="slide-desc anim-item">Пять этапов развития продукта: от базового словаря к интерактиву с проверкой знаний.</p>
+      <div class="roadmap anim-item">
+        <ol class="roadmap-track">
+          <li class="roadmap-step">
+            <span class="roadmap-step__num">Этап 1</span>
+            <div class="roadmap-step__card">
+              <h3 class="roadmap-step__title">Базовый словарь</h3>
+              <p class="roadmap-step__text">Регистрация преподавателя, загрузка методичек в общую базу, словари и карточки базовой лексики.</p>
+              <div class="roadmap-step__result">
+                <span class="roadmap-step__label">Результат</span>
+                Преподаватель публикует материалы, ученик осваивает базовые слова.
+              </div>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-step__num">Этап 2</span>
+            <div class="roadmap-step__card">
+              <h3 class="roadmap-step__title">Расширенная грамматика</h3>
+              <p class="roadmap-step__text">Правила и упражнения по грамматике: спряжения, падежи, проверка ответов по эталону.</p>
+              <div class="roadmap-step__result">
+                <span class="roadmap-step__label">Результат</span>
+                Пользователь закрепляет грамматику на упражнениях.
+              </div>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-step__num">Этап 3</span>
+            <div class="roadmap-step__card">
+              <h3 class="roadmap-step__title">Контекст и тексты</h3>
+              <p class="roadmap-step__text">Тексты с переводом и разбором, примеры употребления слов, поиск материалов по языку, классу и теме.</p>
+              <div class="roadmap-step__result">
+                <span class="roadmap-step__label">Результат</span>
+                Ученик учится на живых текстах, преподаватель быстро находит нужное.
+              </div>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-step__num">Этап 4</span>
+            <div class="roadmap-step__card">
+              <h3 class="roadmap-step__title">Аудиоматериалы</h3>
+              <p class="roadmap-step__text">Аудиозаписи с произношением носителей, прослушивание по темам, тренировка восприятия на слух.</p>
+              <div class="roadmap-step__result">
+                <span class="roadmap-step__label">Результат</span>
+                Пользователь тренирует произношение и понимание на слух.
+              </div>
+            </div>
+          </li>
+          <li class="roadmap-step roadmap-step--future">
+            <span class="roadmap-step__num">Этап 5</span>
+            <div class="roadmap-step__card">
+              <span class="roadmap-step__flag">Перспектива</span>
+              <h3 class="roadmap-step__title">Интерактив и проверка знаний</h3>
+              <p class="roadmap-step__text">Тесты, упражнения на закрепление материала, избранное и прогресс обучения.</p>
+              <div class="roadmap-step__result">
+                <span class="roadmap-step__label">Результат</span>
+                Пользователь может проверять свои знания и отслеживать прогресс.
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 12: FINAL ===== -->
+  <section class="slide" data-slide="11">
     <div class="slide-inner">
       <h2 class="hero-title anim-item" style="font-size:clamp(2rem,6vw,5rem)">ingurok.ing</h2>
       <p class="hero-subtitle anim-item">Сохраняем языки через технологии.<br>Объединяем преподавателей, учеников и студентов в одной среде.</p>
@@ -411,7 +479,7 @@
   <button class="nav-btn" id="prevBtn" aria-label="Назад">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
   </button>
-  <span class="counter-text" id="counterText" title="Открыть оглавление">01 / 11</span>
+  <span class="counter-text" id="counterText" title="Открыть оглавление">01 / 12</span>
   <button class="nav-btn" id="nextBtn" aria-label="Вперёд">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
   </button>
