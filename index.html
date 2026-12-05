@@ -148,10 +148,18 @@
     </div>
   </section>
 
-  <!-- ===== SLIDE 6: EPICS ===== -->
+  <!-- ===== SLIDE 6: INITIATIVE & EPICS ===== -->
   <section class="slide" data-slide="5">
     <div class="slide-inner">
-      <h2 class="slide-title anim-item">Формулировка <span class="highlight">эпиков</span></h2>
+      <h2 class="slide-title anim-item">Initiative и <span class="highlight">Epics</span></h2>
+
+      <!-- INITIATIVE -->
+      <div class="initiative-banner anim-item">
+        <div class="initiative-label">INITIATIVE</div>
+        <div class="initiative-text">Создать единую цифровую образовательную платформу для изучения и преподавания ингушского языка с последующим масштабированием на другие малые языки России</div>
+      </div>
+
+      <!-- EPICS -->
       <div class="epic-cards anim-item">
         <div class="epic-card tilt-card">
           <div class="epic-marker m1"></div>
@@ -315,8 +323,53 @@
     </div>
   </section>
 
-  <!-- ===== SLIDE 10: PRIORITIZATION ===== -->
+  <!-- ===== SLIDE 10: SEQUENCE OF IMPLEMENTATION ===== -->
   <section class="slide" data-slide="9">
+    <div class="slide-inner">
+      <h2 class="slide-title anim-item">Последовательность <span class="highlight">реализации</span></h2>
+      <p class="slide-desc anim-item">Порядок разработки с учётом зависимостей между User Stories.</p>
+      <ol class="sequence-list anim-item">
+        <li class="sequence-item">
+          <span class="sequence-num">1</span>
+          <div class="sequence-body">
+            <div class="sequence-title"><span class="us-id">US-01</span> — Регистрация и вход в личный кабинет</div>
+            <div class="sequence-note">Базовый доступ, без него невозможны US-02 и US-03.</div>
+          </div>
+        </li>
+        <li class="sequence-item">
+          <span class="sequence-num">2</span>
+          <div class="sequence-body">
+            <div class="sequence-title"><span class="us-id">US-02</span> — Загрузка методичек в общую базу</div>
+            <div class="sequence-note">Наполнение контентом, без него невозможны US-04, US-05, US-06, US-07.</div>
+          </div>
+        </li>
+        <li class="sequence-item">
+          <span class="sequence-num">3</span>
+          <div class="sequence-body">
+            <div class="sequence-title"><span class="us-id">US-04</span> — Поиск материалов по фильтрам</div>
+            <div class="sequence-note">Работает с базой из US-02.</div>
+          </div>
+        </li>
+        <li class="sequence-item">
+          <span class="sequence-num">4</span>
+          <div class="sequence-body">
+            <div class="sequence-title"><span class="us-id">US-06</span>, <span class="us-id">US-05</span>, <span class="us-id">US-07</span> — Автор и рейтинг, интерактивные карточки и тесты с проверкой</div>
+            <div class="sequence-note">Релиз 2, поверх базы US-02.</div>
+          </div>
+        </li>
+        <li class="sequence-item sequence-item--future">
+          <span class="sequence-num">5</span>
+          <div class="sequence-body">
+            <div class="sequence-title"><span class="us-id">US-03</span>, <span class="us-id">US-08</span>, <span class="us-id">US-09</span> — Прямая отправка коллеге, аудиоматериалы и прогресс по курсам</div>
+            <div class="sequence-note">Перспектива, Релиз 3.</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 11: PRIORITIZATION ===== -->
+  <section class="slide" data-slide="10">
     <div class="slide-inner">
       <h2 class="slide-title anim-item">Приоритизация <span class="highlight">MoSCoW</span></h2>
       <div class="priority-table-wrap anim-item">
@@ -380,76 +433,149 @@
     </div>
   </section>
 
-  <!-- ===== SLIDE 11: ROADMAP ===== -->
-  <section class="slide" data-slide="10">
-    <div class="slide-inner roadmap-slide">
-      <h2 class="slide-title anim-item">Дорожная <span class="highlight">карта</span></h2>
-      <p class="slide-desc anim-item">Пять этапов развития продукта: от базового словаря к интерактиву с проверкой знаний.</p>
-      <div class="roadmap anim-item">
-        <ol class="roadmap-track">
-          <li class="roadmap-step">
-            <span class="roadmap-step__num">Этап 1</span>
-            <div class="roadmap-step__card">
-              <h3 class="roadmap-step__title">Базовый словарь</h3>
-              <p class="roadmap-step__text">Регистрация преподавателя, загрузка методичек в общую базу, словари и карточки базовой лексики.</p>
-              <div class="roadmap-step__result">
-                <span class="roadmap-step__label">Результат</span>
-                Преподаватель публикует материалы, ученик осваивает базовые слова.
-              </div>
-            </div>
-          </li>
-          <li class="roadmap-step">
-            <span class="roadmap-step__num">Этап 2</span>
-            <div class="roadmap-step__card">
-              <h3 class="roadmap-step__title">Расширенная грамматика</h3>
-              <p class="roadmap-step__text">Правила и упражнения по грамматике: спряжения, падежи, проверка ответов по эталону.</p>
-              <div class="roadmap-step__result">
-                <span class="roadmap-step__label">Результат</span>
-                Пользователь закрепляет грамматику на упражнениях.
-              </div>
-            </div>
-          </li>
-          <li class="roadmap-step">
-            <span class="roadmap-step__num">Этап 3</span>
-            <div class="roadmap-step__card">
-              <h3 class="roadmap-step__title">Контекст и тексты</h3>
-              <p class="roadmap-step__text">Тексты с переводом и разбором, примеры употребления слов, поиск материалов по языку, классу и теме.</p>
-              <div class="roadmap-step__result">
-                <span class="roadmap-step__label">Результат</span>
-                Ученик учится на живых текстах, преподаватель быстро находит нужное.
-              </div>
-            </div>
-          </li>
-          <li class="roadmap-step">
-            <span class="roadmap-step__num">Этап 4</span>
-            <div class="roadmap-step__card">
-              <h3 class="roadmap-step__title">Аудиоматериалы</h3>
-              <p class="roadmap-step__text">Аудиозаписи с произношением носителей, прослушивание по темам, тренировка восприятия на слух.</p>
-              <div class="roadmap-step__result">
-                <span class="roadmap-step__label">Результат</span>
-                Пользователь тренирует произношение и понимание на слух.
-              </div>
-            </div>
-          </li>
-          <li class="roadmap-step roadmap-step--future">
-            <span class="roadmap-step__num">Этап 5</span>
-            <div class="roadmap-step__card">
-              <span class="roadmap-step__flag">Перспектива</span>
-              <h3 class="roadmap-step__title">Интерактив и проверка знаний</h3>
-              <p class="roadmap-step__text">Тесты, упражнения на закрепление материала, избранное и прогресс обучения.</p>
-              <div class="roadmap-step__result">
-                <span class="roadmap-step__label">Результат</span>
-                Пользователь может проверять свои знания и отслеживать прогресс.
-              </div>
-            </div>
-          </li>
-        </ol>
+  <!-- ===== SLIDE 12: MVP ===== -->
+  <section class="slide" data-slide="11">
+    <div class="slide-inner">
+      <span class="badge badge-must anim-item">MVP · Must Have</span>
+      <h2 class="slide-title anim-item">Состав <span class="highlight">MVP</span> и обоснование выбора</h2>
+      <p class="slide-desc anim-item">Минимально жизнеспособный продукт закрывает базовый пользовательский цикл: создание контента → хранение → поиск.</p>
+
+      <div class="cards-grid anim-item" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));">
+        <div class="glass-card tilt-card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06060f" stroke-width="2.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="card-title"><span class="us-id">US-01</span> · Регистрация и вход</div>
+          <div class="card-text">Вход преподавателя в личный кабинет — точка входа в продукт и основа для всех последующих действий.</div>
+        </div>
+        <div class="glass-card tilt-card">
+          <div class="card-icon warm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06060f" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="card-title"><span class="us-id">US-02</span> · Загрузка методичек</div>
+          <div class="card-text">Загрузка в общую базу (PDF, DOCX, JPG, PNG до 20 МБ) — наполнение платформы контентом.</div>
+        </div>
+        <div class="glass-card tilt-card">
+          <div class="card-icon purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="card-title"><span class="us-id">US-04</span> · Умный поиск</div>
+          <div class="card-text">Поиск и фильтрация материалов по языку, классу, теме и типу — доступ к накопленным знаниям.</div>
+        </div>
+      </div>
+
+      <div class="vision-quote anim-item" style="max-width:900px">
+        <p class="vision-text" style="font-size:clamp(0.85rem,1.6vw,1.05rem);line-height:1.6;text-align:left">
+          Эти три истории закрывают базовый пользовательский цикл (создание контента → хранение → поиск). Без регистрации (US-01) и загрузки файлов (US-02) платформа останется пустой, а без поиска (US-04) материалы невозможно найти. Интерактивные тесты, аудио и личная отправка вынесены за рамки MVP, чтобы быстрее запустить ядро продукта и проверить спрос.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- ===== SLIDE 12: FINAL ===== -->
-  <section class="slide" data-slide="11">
+  <!-- ===== SLIDE 13: RELEASES ===== -->
+  <section class="slide" data-slide="12">
+    <div class="slide-inner">
+      <h2 class="slide-title anim-item">Релизы: <span class="highlight">план распределения User Stories</span></h2>
+      <p class="slide-desc anim-item">Распределение User Stories по трём релизам — от ядра платформы к расширению функциональности.</p>
+
+      <div class="release-grid anim-item">
+        <!-- Релиз 1 -->
+        <div class="release-card release-card--must">
+          <div class="release-head">
+            <span class="release-num">Релиз 1</span>
+            <span class="badge badge-must">Must Have</span>
+          </div>
+          <div class="release-title">MVP — Базовая платформа и база знаний</div>
+          <ul class="release-list">
+            <li><span class="us-id">US-01</span> Регистрация и вход в личный кабинет</li>
+            <li><span class="us-id">US-02</span> Загрузка методичек в общую базу</li>
+            <li><span class="us-id">US-04</span> Поиск материалов по фильтрам</li>
+          </ul>
+        </div>
+        <!-- Релиз 2 -->
+        <div class="release-card release-card--should">
+          <div class="release-head">
+            <span class="release-num">Релиз 2</span>
+            <span class="badge badge-should">Should Have</span>
+          </div>
+          <div class="release-title">Вовлечение учеников и оценка качества</div>
+          <ul class="release-list">
+            <li><span class="us-id">US-06</span> Автор и рейтинг материала <span class="release-dep">зависит от US-02</span></li>
+            <li><span class="us-id">US-05</span> Интерактивные карточки и тесты по теме <span class="release-dep">зависит от US-02</span></li>
+            <li><span class="us-id">US-07</span> Тесты с мгновенной проверкой и статистикой <span class="release-dep">зависит от US-02</span></li>
+          </ul>
+        </div>
+        <!-- Релиз 3 -->
+        <div class="release-card release-card--wont">
+          <div class="release-head">
+            <span class="release-num">Релиз 3</span>
+            <span class="badge badge-wont">Won't Have</span>
+          </div>
+          <div class="release-title">Перспектива и расширение функционала</div>
+          <ul class="release-list">
+            <li><span class="us-id">US-03</span> Прямая отправка материала коллеге <span class="release-dep">зависит от US-01</span></li>
+            <li><span class="us-id">US-08</span> Аудиоматериалы с произношением для студентов</li>
+            <li><span class="us-id">US-09</span> Отслеживание прогресса ученика по курсам</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 14: PRODUCT ROADMAP ===== -->
+  <section class="slide" data-slide="13">
+    <div class="slide-inner roadmap-slide">
+      <h2 class="slide-title anim-item">Product Roadmap — <span class="highlight">дорожная карта продукта</span></h2>
+      <p class="slide-desc anim-item">Эволюция продукта от первой версии к последующим релизам.</p>
+
+      <div class="roadmap-arrows anim-item">
+        <!-- Этап 01 -->
+        <div class="roadmap-arrow-card">
+          <div class="roadmap-arrow-num">01</div>
+          <div class="roadmap-arrow-title">Релиз 1: MVP (Базовая платформа)</div>
+          <div class="roadmap-arrow-block">
+            <div class="roadmap-arrow-label">Ключевые возможности</div>
+            <div class="roadmap-arrow-text">Регистрация и личный кабинет преподавателя, загрузка методичек (PDF, DOCX, JPG, PNG), умный поиск и фильтрация.</div>
+          </div>
+          <div class="roadmap-arrow-block">
+            <div class="roadmap-arrow-label">Ценность для пользователя</div>
+            <div class="roadmap-arrow-text">Преподаватели получают единое хранилище материалов вместо разрозненных архивов и быстрый поиск разработок.</div>
+          </div>
+        </div>
+        <div class="roadmap-arrow-sep" aria-hidden="true">→</div>
+        <!-- Этап 02 -->
+        <div class="roadmap-arrow-card">
+          <div class="roadmap-arrow-num">02</div>
+          <div class="roadmap-arrow-title">Релиз 2: Интерактив и доверие</div>
+          <div class="roadmap-arrow-block">
+            <div class="roadmap-arrow-label">Ключевые возможности</div>
+            <div class="roadmap-arrow-text">Отображение автора и рейтинга материалов, интерактивные карточки и тесты с мгновенной проверкой.</div>
+          </div>
+          <div class="roadmap-arrow-block">
+            <div class="roadmap-arrow-label">Ценность для пользователя</div>
+            <div class="roadmap-arrow-text">Ученики повышают вовлечённость через практику, а преподаватели видят проверенные и качественные пособия.</div>
+          </div>
+        </div>
+        <div class="roadmap-arrow-sep" aria-hidden="true">→</div>
+        <!-- Этап 03 -->
+        <div class="roadmap-arrow-card">
+          <div class="roadmap-arrow-num">03</div>
+          <div class="roadmap-arrow-title">Релиз 3: Масштабирование и коммуникация</div>
+          <div class="roadmap-arrow-block">
+            <div class="roadmap-arrow-label">Ключевые возможности</div>
+            <div class="roadmap-arrow-text">Адресная отправка материалов коллегам, аудиоматериалы с произношением, отслеживание прогресса по курсам.</div>
+          </div>
+          <div class="roadmap-arrow-block">
+            <div class="roadmap-arrow-label">Ценность для пользователя</div>
+            <div class="roadmap-arrow-text">Удобный прямой обмен между педагогами, тренировка восприятия речи у студентов и контроль прогресса обучения.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 15: FINAL ===== -->
+  <section class="slide" data-slide="14">
     <div class="slide-inner">
       <h2 class="hero-title anim-item" style="font-size:clamp(2rem,6vw,5rem)">ingurok.ing</h2>
       <p class="hero-subtitle anim-item">Сохраняем языки через технологии.<br>Объединяем преподавателей, учеников и студентов в одной среде.</p>
@@ -459,7 +585,7 @@
         <span class="badge badge-wont">Won't Have → Перспектива</span>
       </div>
       <div class="anim-item" style="margin-top:clamp(16px,3vh,32px)">
-        <button class="cta-button" onclick="document.getElementById('presentation').querySelector('.slide').classList.add('active');goToSlide(0);">
+        <button class="cta-button" onclick="goToSlide(0);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
           В начало презентации
         </button>
@@ -479,7 +605,7 @@
   <button class="nav-btn" id="prevBtn" aria-label="Назад">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
   </button>
-  <span class="counter-text" id="counterText" title="Открыть оглавление">01 / 12</span>
+  <span class="counter-text" id="counterText" title="Открыть оглавление">01 / 15</span>
   <button class="nav-btn" id="nextBtn" aria-label="Вперёд">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
   </button>
@@ -502,8 +628,6 @@
   </div>
 </div>
 
-<script src="scripts.js">
-
-</script>
+<script src="scripts.js"></script>
 </body>
 </html>

@@ -439,20 +439,8 @@ html, body {
 }
 
 /* ============================================
-   EPIC TIMELINE / SVG DIAGRAM
+   EPIC CARDS
    ============================================ */
-.timeline-container {
-  width: 100%;
-  max-width: 900px;
-  position: relative;
-}
-
-.timeline-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
 .epic-cards {
   display: flex;
   flex-direction: column;
@@ -515,6 +503,123 @@ html, body {
   font-size: clamp(0.78rem, 1.4vw, 0.92rem);
   color: var(--text-secondary);
   line-height: 1.5;
+}
+
+/* ============================================
+   INITIATIVE BANNER
+   ============================================ */
+.initiative-banner {
+  width: 100%;
+  max-width: 900px;
+  padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3vw, 32px);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(124, 77, 255, 0.12));
+  box-shadow: 0 12px 48px rgba(0, 229, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.initiative-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--gradient-main);
+}
+
+.initiative-label {
+  font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+}
+
+.initiative-text {
+  font-size: clamp(0.95rem, 1.9vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   SEQUENCE LIST (Последовательность реализации)
+   ============================================ */
+.sequence-list {
+  list-style: none;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vh, 14px);
+  counter-reset: seq;
+}
+
+.sequence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 2vw, 20px);
+  padding: clamp(12px, 1.8vw, 18px) clamp(14px, 2vw, 22px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.sequence-item:hover {
+  border-color: rgba(0, 229, 255, 0.35);
+  transform: translateX(6px);
+}
+
+.sequence-item--future {
+  border-style: dashed;
+  border-color: rgba(124, 77, 255, 0.45);
+  background: linear-gradient(165deg, rgba(124, 77, 255, 0.12), rgba(0, 229, 255, 0.04)) padding-box, var(--glass-bg);
+}
+
+.sequence-num {
+  flex-shrink: 0;
+  width: clamp(30px, 3.4vw, 38px);
+  height: clamp(30px, 3.4vw, 38px);
+  border-radius: 50%;
+  background: var(--gradient-main);
+  color: #06060f;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+
+.sequence-item--future .sequence-num {
+  background: linear-gradient(135deg, var(--accent-2), #b388ff);
+  box-shadow: 0 0 18px rgba(124, 77, 255, 0.4);
+}
+
+.sequence-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sequence-title {
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.sequence-note {
+  font-size: clamp(0.75rem, 1.3vw, 0.88rem);
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 /* ============================================
@@ -775,12 +880,6 @@ html, body {
   color: var(--accent-1);
 }
 
-.counter-divider {
-  width: 1px;
-  height: 16px;
-  background: var(--glass-border);
-}
-
 .nav-btn {
   width: 32px; height: 32px;
   border: none;
@@ -968,7 +1067,7 @@ html, body {
 }
 
 /* ============================================
-   SCROLLBAR (for TOC if needed)
+   SCROLLBAR
    ============================================ */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -1035,21 +1134,13 @@ html, body {
 }
 
 /* ============================================
-   DEPENDENCY POPOVER (карточка к кубикам схемы)
-   Стили изолированы префиксом .dep-popover*,
-   существующие правила презентации не меняются.
+   DEPENDENCY POPOVER
    ============================================ */
-
-/* Кубики схемы становятся кликабельными (вид не меняется) */
 .deps-graph-wrap rect[data-us] {
   cursor: pointer;
   pointer-events: all;
 }
 
-/* Подписи кубиков: в вёрстке используются классы .dep-text1…dep-text8,
-   а правило в CSS было только для .dep-text — из-за этого US-01…US-07
-   рисовались чёрным по тёмному. Повторяем стиль базового .dep-text.
-   (Инлайн-стили у «перспективных» кубиков по-прежнему главнее.) */
 .dep-text1,
 .dep-text2,
 .dep-text3,
@@ -1102,7 +1193,6 @@ html, body {
 .dep-popover--tone-should { --dep-popover-accent: var(--accent-2); }
 .dep-popover--tone-wont { --dep-popover-accent: rgba(240, 240, 245, 0.45); }
 
-/* Карточка снизу от кубика — хвостик сверху, появление снизу вверх */
 .dep-popover--below {
   transform-origin: 50% 0;
   transform: translateY(-6px) scale(0.94);
@@ -1119,7 +1209,6 @@ html, body {
               visibility 0s linear 0s;
 }
 
-/* Шапка карточки: бейдж истории + неоновая точка приоритета */
 .dep-popover__head {
   display: flex;
   align-items: center;
@@ -1163,7 +1252,6 @@ html, body {
   color: var(--text-secondary);
 }
 
-/* Треугольный хвостик: указывает ровно в центр нажатого кубика */
 .dep-popover__arrow {
   position: absolute;
   left: var(--dep-popover-arrow-x, 50%);
@@ -1188,116 +1276,171 @@ html, body {
 }
 
 /* ============================================
-   ROADMAP SLIDE (слайд «Дорожная карта»)
-   Локальные стили этой презентации: 5 этапов развития,
-   5-й оформлен как перспективный релиз (--accent-2).
-   Все правила изолированы префиксом .roadmap-*
+   RELEASE GRID (слайд «Релизы»)
    ============================================ */
-
-.roadmap-slide {
-  gap: clamp(10px, 1.8vh, 24px);
-}
-
-.roadmap {
-  width: 100%;
-}
-
-.roadmap-track {
-  position: relative;
+.release-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(8px, 1.1vw, 16px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  width: 100%;
+  max-width: 1100px;
 }
 
-/* Линия таймлайна проходит через номерные бейджи этапов */
-.roadmap-track::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  left: 5%;
-  right: 5%;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg,
-      rgba(0, 229, 255, 0.55),
-      rgba(124, 77, 255, 0.55) 65%,
-      rgba(240, 240, 245, 0.18));
-}
-
-.roadmap-step {
-  position: relative;
+.release-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
+  gap: 10px;
+  padding: clamp(16px, 2.2vw, 26px);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  text-align: left;
+  transition: transform 0.3s var(--transition-smooth), border-color 0.3s ease;
 }
 
-.roadmap-step__num {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
+.release-card:hover {
+  transform: translateY(-4px);
+}
+
+.release-card--must:hover  { border-color: rgba(0, 229, 255, 0.35); }
+.release-card--should:hover { border-color: rgba(124, 77, 255, 0.35); }
+.release-card--wont:hover   { border-color: rgba(255, 255, 255, 0.18); }
+
+.release-head {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  height: 26px;
-  padding: 0 12px;
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  border-radius: 100px;
-  background: rgba(6, 6, 15, 0.94);
-  color: var(--accent-1);
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.release-num {
+  font-size: clamp(0.7rem, 1.2vw, 0.8rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.release-title {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.release-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.release-list li {
+  font-size: clamp(0.78rem, 1.3vw, 0.9rem);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.release-list .us-id {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.release-dep {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
-.roadmap-step__card {
-  flex: 1;
+@media (max-width: 900px) {
+  .release-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   PRODUCT ROADMAP (горизонтальная карта 01 → 02 → 03)
+   ============================================ */
+.roadmap-slide {
+  gap: clamp(12px, 2vh, 24px);
+}
+
+.roadmap-arrows {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: clamp(8px, 1.4vw, 18px);
   width: 100%;
+  max-width: 1200px;
+  align-items: stretch;
+}
+
+.roadmap-arrow-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: clamp(11px, 1.15vw, 18px);
+  gap: 10px;
+  padding: clamp(14px, 1.8vw, 22px);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   box-shadow: var(--glass-shadow);
   text-align: left;
+  position: relative;
+  transition: transform 0.3s var(--transition-smooth), border-color 0.3s ease;
 }
 
-.roadmap-step__title {
-  font-size: clamp(0.78rem, 1.05vw, 1rem);
-  font-weight: 600;
+.roadmap-arrow-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 229, 255, 0.35);
+}
+
+.roadmap-arrow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--gradient-main);
+  color: #06060f;
+  font-weight: 800;
+  font-size: clamp(0.7rem, 1.1vw, 0.82rem);
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+}
+
+.roadmap-arrow-title {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  font-weight: 700;
   line-height: 1.3;
   color: var(--text-primary);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
 }
 
-.roadmap-step__text {
-  font-size: clamp(0.68rem, 0.92vw, 0.86rem);
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.roadmap-step__result {
-  margin-top: auto;
+.roadmap-arrow-block {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-top: 7px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.12);
-  font-size: clamp(0.66rem, 0.9vw, 0.84rem);
-  line-height: 1.45;
-  color: var(--text-primary);
 }
 
-.roadmap-step__label {
+.roadmap-arrow-label {
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1305,140 +1448,32 @@ html, body {
   color: var(--accent-1);
 }
 
-/* 5-й этап — перспектива: пунктирная рамка и акцент --accent-2 */
-.roadmap-step--future .roadmap-step__num {
-  border-style: dashed;
-  border-color: rgba(124, 77, 255, 0.6);
-  color: #b388ff;
-}
+.roadmap-arrow-card:nth-child(3) .roadmap-arrow-label { color: #b388ff; }
+.roadmap-arrow-card:nth-child(5) .roadmap-arrow-label { color: var(--accent-3); }
 
-.roadmap-step--future .roadmap-step__card {
-  border: 1px dashed rgba(124, 77, 255, 0.5);
-  background:
-    linear-gradient(165deg, rgba(124, 77, 255, 0.16), rgba(0, 229, 255, 0.06)) padding-box,
-    var(--glass-bg);
-  box-shadow: 0 10px 32px rgba(124, 77, 255, 0.22);
-}
-
-.roadmap-step--future .roadmap-step__label {
-  color: #b388ff;
-}
-
-.roadmap-step__flag {
-  align-self: flex-start;
-  padding: 2px 8px;
-  border: 1px solid rgba(124, 77, 255, 0.45);
-  border-radius: 100px;
-  background: rgba(124, 77, 255, 0.18);
-  color: #d8c7ff;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
+.roadmap-arrow-text {
+  font-size: clamp(0.72rem, 1.15vw, 0.85rem);
   line-height: 1.5;
-  text-transform: uppercase;
-  white-space: nowrap;
+  color: var(--text-secondary);
 }
 
-/* На узких экранах 5 колонок не читаются: 3 карточки в ряд,
-   последние две — по центру второй строки */
-@media (max-width: 1024px) {
-  .roadmap-track {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .roadmap-track::before {
-    display: none;
-  }
-  .roadmap-step {
-    grid-column: span 2;
-    align-items: stretch;
-  }
-  .roadmap-step:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-  .roadmap-step:nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-  .roadmap-step__num {
-    align-self: flex-start;
-  }
+.roadmap-arrow-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--accent-1);
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+  user-select: none;
 }
 
-@media (max-width: 600px) {
-  .roadmap-track {
+@media (max-width: 900px) {
+  .roadmap-arrows {
     grid-template-columns: 1fr;
   }
-  .roadmap-step,
-  .roadmap-step:nth-child(4),
-  .roadmap-step:nth-child(5) {
-    grid-column: 1 / -1;
+  .roadmap-arrow-sep {
+    transform: rotate(90deg);
+    padding: 4px 0;
   }
 }
-
-/* Низкие экраны: поджимаем только внутренние отступы этого слайда */
-@media (max-height: 700px) {
-  .roadmap-slide {
-    gap: 8px;
-  }
-  .roadmap-step {
-    gap: 6px;
-  }
-  .roadmap-step__card {
-    gap: 4px;
-    padding: 9px 10px;
-  }
-  .roadmap-step__text,
-  .roadmap-step__result {
-    font-size: 0.68rem;
-    line-height: 1.4;
-  }
-  .roadmap-step__result {
-    padding-top: 5px;
-  }
-  .roadmap-step__flag {
-    font-size: 8px;
-    padding: 1px 6px;
-  }
-}
-
-@media (max-height: 560px) {
-  .roadmap-slide {
-    gap: 6px;
-  }
-  .roadmap-slide .slide-title {
-    font-size: 1.2rem;
-    margin-bottom: 0;
-  }
-  .roadmap-slide .slide-desc {
-    font-size: 0.72rem;
-    line-height: 1.4;
-  }
-  .roadmap-step {
-    gap: 5px;
-  }
-  .roadmap-step__num {
-    height: 20px;
-    padding: 0 9px;
-    font-size: 9px;
-  }
-  .roadmap-step__card {
-    gap: 3px;
-    padding: 7px 9px;
-    border-radius: 12px;
-  }
-  .roadmap-step__title {
-    font-size: 0.72rem;
-  }
-  .roadmap-step__text,
-  .roadmap-step__result {
-    font-size: 0.62rem;
-    line-height: 1.35;
-  }
-  .roadmap-step__result {
-    padding-top: 4px;
-  }
-  .roadmap-step__label {
-    font-size: 8px;
-  }
-}
-

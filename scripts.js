@@ -45,7 +45,6 @@
       ctx.fill();
     }
 
-    // Draw connections
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
         const dx = particles[i].x - particles[j].x;
@@ -86,16 +85,18 @@ const slideTitles = [
   'Решение',
   'Product Vision',
   'Целевая аудитория',
-  'Эпики',
+  'Initiative и Epics',
   'Пользовательские истории',
   'Критерии приёмки',
   'Зависимости',
+  'Последовательность реализации',
   'Приоритизация',
-  'Дорожная карта',
+  'Состав MVP',
+  'Релизы',
+  'Product Roadmap',
   'Финал'
 ];
 
-// Build TOC
 const tocList = document.getElementById('tocList');
 slideTitles.forEach((title, i) => {
   const li = document.createElement('li');
@@ -115,7 +116,6 @@ function updateHUD() {
   prevBtn.disabled = currentSlide === 0;
   nextBtn.disabled = currentSlide === totalSlides - 1;
 
-  // Update TOC current
   document.querySelectorAll('.toc-item').forEach((el, i) => {
     el.classList.toggle('current', i === currentSlide);
   });
@@ -129,11 +129,9 @@ function goToSlide(index) {
   const oldSlide = slides[currentSlide];
   const newSlide = slides[index];
 
-  // Exit old
   oldSlide.classList.remove('active');
   oldSlide.classList.add(direction === 'up' ? 'exit-up' : 'exit-down');
 
-  // Enter new
   newSlide.classList.remove('exit-up', 'exit-down');
   newSlide.classList.add('active');
 
@@ -150,11 +148,9 @@ function goToSlide(index) {
 function nextSlide() { goToSlide(currentSlide + 1); }
 function prevSlide() { goToSlide(currentSlide - 1); }
 
-// Button clicks
 prevBtn.addEventListener('click', prevSlide);
 nextBtn.addEventListener('click', nextSlide);
 
-// Keyboard
 document.addEventListener('keydown', (e) => {
   if (document.getElementById('tocOverlay').classList.contains('open')) {
     if (e.key === 'Escape') closeTOC();
@@ -171,7 +167,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeTOC();
 });
 
-// Mouse wheel with debounce
 let wheelTimeout = null;
 document.addEventListener('wheel', (e) => {
   if (wheelTimeout) return;
@@ -180,7 +175,6 @@ document.addEventListener('wheel', (e) => {
   else if (e.deltaY < 0) prevSlide();
 }, { passive: true });
 
-// Touch swipe
 let touchStartX = 0, touchStartY = 0;
 document.addEventListener('touchstart', (e) => {
   touchStartX = e.changedTouches[0].screenX;
@@ -199,7 +193,6 @@ document.addEventListener('touchend', (e) => {
   }
 }, { passive: true });
 
-// TOC
 counterText.addEventListener('click', () => {
   document.getElementById('tocOverlay').classList.add('open');
 });
@@ -211,7 +204,6 @@ function closeTOC() {
   document.getElementById('tocOverlay').classList.remove('open');
 }
 
-// Fullscreen
 document.getElementById('fsBtn').addEventListener('click', () => {
   if (!document.fullscreenElement) {
     document.documentElement.requestFullscreen().catch(() => {});
@@ -246,8 +238,6 @@ document.querySelectorAll('.tilt-card').forEach(card => {
 /* ============================================
    ANIMATED COUNTERS
    ============================================ */
-let countersAnimated = false;
-
 function triggerCounters() {
   const activeSlide = slides[currentSlide];
   const counters = activeSlide.querySelectorAll('.stat-number[data-target]');
@@ -275,14 +265,8 @@ function triggerCounters() {
 }
 
 /* ============================================
-   DEPENDENCY POPOVER (слайд «Зависимости реализации»)
-   Карточка-облачко с описанием юзер-истории появляется
-   над нажатым кубиком схемы. Тексты — в словаре
-   DEPENDENCY_STORIES ниже.
+   DEPENDENCY POPOVER
    ============================================ */
-
-// Словарь текстов для кубиков схемы: ключ = data-us у <rect>.
-// tone: 'must' | 'should' | 'wont' — цвет акцента (как в MoSCoW-бейджах).
 const DEPENDENCY_STORIES = {
   'US-01': {
     badge: 'US-01',
@@ -299,7 +283,7 @@ const DEPENDENCY_STORIES = {
   'US-03': {
     badge: 'US-03',
     title: 'Отправка материала коллеге',
-    text: 'Как преподаватель, я хочу отправлять материал конкретному коллеге напрямую, чтобы не искать его в общей базе.  ',
+    text: 'Как преподаватель, я хочу отправлять материал конкретному коллеге напрямую, чтобы не искать его в общей базе.',
     tone: 'wont'
   },
   'US-04': {
@@ -335,9 +319,9 @@ const DEPENDENCY_STORIES = {
 };
 
 (function initDependencyPopover() {
-  const CARD_GAP = 16;        // отступ между кубиком и карточкой
-  const VIEWPORT_MARGIN = 10; // минимальный отступ от края окна
-  const ARROW_INSET = 20;     // хвостик не подъезжает к самому краю карточки
+  const CARD_GAP = 16;
+  const VIEWPORT_MARGIN = 10;
+  const ARROW_INSET = 20;
 
   let popoverEl = null;
   let activeNode = null;
@@ -362,7 +346,6 @@ const DEPENDENCY_STORIES = {
     return el;
   }
 
-  // Позиционирование над кубиком (или под ним / со сдвигом у краёв окна)
   function positionPopover(node) {
     const card = getPopover();
     const rect = node.getBoundingClientRect();
@@ -372,11 +355,9 @@ const DEPENDENCY_STORIES = {
     const cardH = card.offsetHeight;
     const spaceAbove = rect.top - VIEWPORT_MARGIN;
     const spaceBelow = window.innerHeight - rect.bottom - VIEWPORT_MARGIN;
-    // По умолчанию — над кубиком; если сверху не хватает места, уходим вниз
     const placeAbove = spaceAbove >= cardH + CARD_GAP || spaceAbove >= spaceBelow;
 
     const topRaw = placeAbove ? rect.top - CARD_GAP - cardH : rect.bottom + CARD_GAP;
-    // Держим карточку внутри окна по обеим осям
     const top = Math.max(VIEWPORT_MARGIN, Math.min(topRaw, window.innerHeight - cardH - VIEWPORT_MARGIN));
     let left = rect.left + rect.width / 2 - cardW / 2;
     left = Math.max(VIEWPORT_MARGIN, Math.min(left, window.innerWidth - cardW - VIEWPORT_MARGIN));
@@ -385,7 +366,6 @@ const DEPENDENCY_STORIES = {
     card.style.top = Math.round(top) + 'px';
     card.classList.toggle('dep-popover--below', !placeAbove);
 
-    // Хвостик смотрит ровно в центр нажатого кубика
     const arrowX = rect.left + rect.width / 2 - left;
     const arrowPos = Math.max(ARROW_INSET, Math.min(arrowX, cardW - ARROW_INSET));
     card.style.setProperty('--dep-popover-arrow-x', Math.round(arrowPos) + 'px');
@@ -407,7 +387,6 @@ const DEPENDENCY_STORIES = {
     card.classList.toggle('dep-popover--tone-should', tone === 'should');
     card.classList.toggle('dep-popover--tone-wont', tone === 'wont');
 
-    // Меряем размеры до показа, чтобы карточка нигде не обрезалась
     if (!positionPopover(node)) return;
 
     card.classList.add('dep-popover--visible');
@@ -420,8 +399,6 @@ const DEPENDENCY_STORIES = {
     activeNode = null;
   }
 
-  // Клик по другому кубику — карточка переезжает к нему,
-  // клик по тому же кубику или в пустое место — закрывается
   document.addEventListener('click', function (e) {
     const cube = e.target && e.target.closest ? e.target.closest('rect[data-us]') : null;
 
@@ -442,7 +419,6 @@ const DEPENDENCY_STORIES = {
     if (activeNode) positionPopover(activeNode);
   });
 
-  // При смене слайда карточка не должна «висеть» над другим контентом
   if (typeof goToSlide === 'function') {
     const originalGoToSlide = goToSlide;
     goToSlide = function (index) {
@@ -452,6 +428,6 @@ const DEPENDENCY_STORIES = {
   }
 })();
 
-// Init
+/* Init */
 updateHUD();
 triggerCounters();
